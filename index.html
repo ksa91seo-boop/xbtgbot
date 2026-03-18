@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>BetStrike — Win Big on Every Match</title>
+  <meta name="description" content="The ultimate sports betting platform. Bet on football, basketball, tennis & more. Get your 200% welcome bonus today." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:  #00e676;
+      --green2: #00c853;
+      --dark:   #0a0f1e;
+      --dark2:  #0d1529;
+      --dark3:  #111d35;
+      --card:   #162040;
+      --accent: #ff6b00;
+      --text:   #e8edf5;
+      --muted:  #7a8aaa;
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(10,15,30,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,230,118,0.12);
+    }
+
+    .logo {
+      font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+      color: var(--green); text-decoration: none;
+    }
+    .logo span { color: var(--text); }
+
+    .header-btns { display: flex; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; letter-spacing: 0.3px;
+      border-radius: 50px; padding: 9px 20px; cursor: pointer;
+      text-decoration: none; border: none; transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green2), var(--green));
+      color: #000;
+    }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #ff8c00, var(--accent));
+      color: #fff;
+      font-size: 1rem; padding: 14px 32px;
+    }
+    .btn-accent:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,0,0.4); }
+
+    .btn-lg {
+      background: linear-gradient(135deg, var(--green2), var(--green));
+      color: #000; font-size: 1rem; padding: 14px 32px;
+    }
+    .btn-lg:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,230,118,0.35); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 20px 60px;
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,200,83,0.18) 0%, transparent 70%),
+                  linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
+    }
+
+    /* animated grid lines */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,230,118,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,230,118,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove { from { transform: translateY(0); } to { transform: translateY(40px); } }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,230,118,0.12); border: 1px solid rgba(0,230,118,0.3);
+      color: var(--green); font-size: 0.75rem; font-weight: 700;
+      padding: 6px 14px; border-radius: 50px; margin-bottom: 20px;
+      letter-spacing: 1px; text-transform: uppercase;
+      position: relative; z-index: 1;
+    }
+    .hero-badge .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      font-weight: 900; line-height: 1.1;
+      letter-spacing: -1px; margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--green), #69f0ae);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 3vw, 1.15rem);
+      color: var(--muted); max-width: 500px;
+      margin: 0 auto 32px; position: relative; z-index: 1;
+    }
+
+    .hero-cta {
+      display: flex; flex-direction: column; gap: 12px;
+      width: 100%; max-width: 360px;
+      position: relative; z-index: 1;
+    }
+
+    .bonus-tag {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      color: var(--accent); font-size: 0.8rem; font-weight: 600;
+    }
+    .bonus-tag svg { flex-shrink: 0; }
+
+    .hero-stats {
+      display: flex; gap: 24px; justify-content: center;
+      margin-top: 48px; position: relative; z-index: 1;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 1.6rem; font-weight: 800; color: var(--green);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .scroll-hint {
+      margin-top: 40px; color: var(--muted); font-size: 0.75rem;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      position: relative; z-index: 1; animation: bounce 2s infinite;
+    }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    .scroll-arrow { font-size: 1.2rem; }
+
+    /* ── SPORTS STRIP ── */
+    .sports-strip {
+      background: var(--dark3);
+      padding: 16px 0; overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .sports-track {
+      display: flex; gap: 32px;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+    .sport-chip {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.85rem; font-weight: 600; color: var(--muted);
+      white-space: nowrap;
+    }
+    .sport-chip span { font-size: 1.2rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 64px 20px; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--green); margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 800; line-height: 1.2; margin-bottom: 12px;
+    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; max-width: 480px; margin-bottom: 36px; }
+
+    /* ── BONUS SECTION ── */
+    .bonus-section { background: var(--dark2); }
+    .bonus-card {
+      background: linear-gradient(135deg, rgba(0,200,83,0.12), rgba(0,230,118,0.04));
+      border: 1px solid rgba(0,230,118,0.25);
+      border-radius: var(--radius); padding: 28px 24px;
+      margin-bottom: 16px;
+    }
+    .bonus-amount {
+      font-size: 3rem; font-weight: 900; color: var(--green);
+      line-height: 1; margin-bottom: 6px;
+    }
+    .bonus-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+    .bonus-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .step {
+      display: flex; align-items: center; gap: 12px; font-size: 0.88rem;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(0,230,118,0.15); border: 1px solid rgba(0,230,118,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; color: var(--green); flex-shrink: 0;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid { display: flex; flex-direction: column; gap: 16px; }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius); padding: 22px 20px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(0,230,118,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .feature-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .feature-text { font-size: 0.82rem; color: var(--muted); }
+
+    /* ── LIVE ODDS ── */
+    .live-section { background: var(--dark3); }
+    .match-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius); padding: 16px;
+      margin-bottom: 12px;
+    }
+    .match-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .live-badge {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(255,50,50,0.15); color: #ff4444;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 1px;
+      padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+    }
+    .live-dot { width: 5px; height: 5px; background: #ff4444; border-radius: 50%; animation: pulse 1s infinite; }
+    .match-time { font-size: 0.75rem; color: var(--muted); }
+    .match-teams {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .team { text-align: center; flex: 1; }
+    .team-name { font-size: 0.8rem; font-weight: 700; margin-bottom: 2px; }
+    .team-score { font-size: 1.4rem; font-weight: 900; color: var(--green); }
+    .vs { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .odds-row {
+      display: flex; gap: 8px; margin-top: 14px;
+    }
+    .odd-btn {
+      flex: 1; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 8px 4px; text-align: center;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .odd-btn:hover, .odd-btn:active {
+      background: rgba(0,230,118,0.15); border-color: var(--green);
+    }
+    .odd-label { font-size: 0.65rem; color: var(--muted); display: block; }
+    .odd-val { font-size: 0.95rem; font-weight: 800; color: var(--text); }
+
+    /* ── TESTIMONIALS ── */
+    .reviews-grid { display: flex; flex-direction: column; gap: 14px; }
+    .review-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .review-top {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+    }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; flex-shrink: 0;
+    }
+    .review-name { font-size: 0.88rem; font-weight: 700; }
+    .review-meta { font-size: 0.72rem; color: var(--muted); }
+    .stars { color: #ffd600; font-size: 0.8rem; letter-spacing: 2px; }
+    .review-text { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── PAYMENT ── */
+    .payments { background: var(--dark2); }
+    .pay-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .pay-item {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 14px 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: 0.7rem; color: var(--muted); text-align: center;
+    }
+    .pay-item .pay-icon { font-size: 1.6rem; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: linear-gradient(135deg, rgba(0,200,83,0.15), rgba(0,100,40,0.1));
+      border-top: 1px solid rgba(0,230,118,0.15);
+      text-align: center; padding: 64px 24px;
+    }
+    .final-cta h2 { margin-bottom: 12px; }
+    .final-cta p { color: var(--muted); margin-bottom: 32px; font-size: 0.95rem; }
+    .final-cta-btns { display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); padding: 32px 20px 48px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-logo { font-size: 1.2rem; font-weight: 800; color: var(--green); margin-bottom: 10px; }
+    .footer-logo span { color: var(--text); }
+    .footer-text { font-size: 0.75rem; color: var(--muted); max-width: 400px; margin-bottom: 20px; line-height: 1.6; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--green); }
+    .footer-bottom {
+      font-size: 0.7rem; color: rgba(122,138,170,0.5);
+      border-top: 1px solid rgba(255,255,255,0.05); padding-top: 16px; margin-top: 16px;
+    }
+    .age-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); font-size: 0.65rem; font-weight: 700;
+      color: var(--muted); margin-bottom: 10px;
+    }
+
+    /* ── STICKY BOTTOM CTA (mobile) ── */
+    .sticky-bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
+      background: rgba(10,15,30,0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(0,230,118,0.2);
+      padding: 12px 16px 16px;
+      display: flex; gap: 10px;
+    }
+    .sticky-bottom .btn { flex: 1; font-size: 0.88rem; }
+
+    @media (min-width: 640px) {
+      .hero-cta { flex-direction: row; max-width: 440px; }
+      .features-grid { display: grid; grid-template-columns: 1fr 1fr; }
+      .sticky-bottom { display: none; }
+    }
+    @media (min-width: 1024px) {
+      section { padding: 80px 40px; max-width: 900px; margin: 0 auto; }
+      .hero { padding: 120px 40px 80px; }
+      .hero-cta { flex-direction: row; }
+      .sports-strip, .bonus-section, .live-section, .payments, .final-cta, footer { padding-left: 40px; padding-right: 40px; }
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .pay-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <a href="#" class="logo">Bet<span>Strike</span></a>
+  <div class="header-btns">
+    <a href="#register" class="btn btn-outline">Log In</a>
+    <a href="#register" class="btn btn-primary">Sign Up</a>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+  <div class="hero-badge"><span class="dot"></span>Live Betting Available Now</div>
+
+  <h1>Bet Smarter.<br>Win <span class="highlight">Bigger.</span></h1>
+
+  <p class="hero-sub">
+    Thousands of markets. Real-time odds. Instant payouts.
+    Join over 2 million bettors worldwide.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#register" class="btn btn-accent">
+      🎁 Get 200% Bonus
+    </a>
+    <a href="#register" class="btn btn-lg">
+      Register Free →
+    </a>
+  </div>
+
+  <div class="bonus-tag" style="margin-top:14px;position:relative;z-index:1;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    No deposit required &nbsp;·&nbsp;
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    Instant activation
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">2M+</div>
+      <div class="stat-label">Players</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">50K+</div>
+      <div class="stat-label">Events / mo</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Payout rate</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <span class="scroll-arrow">↓</span>
+  </div>
+</section>
+
+<!-- ── SPORTS MARQUEE ── -->
+<div class="sports-strip" aria-hidden="true">
+  <div class="sports-track">
+    <div class="sport-chip"><span>⚽</span>Football</div>
+    <div class="sport-chip"><span>🏀</span>Basketball</div>
+    <div class="sport-chip"><span>🎾</span>Tennis</div>
+    <div class="sport-chip"><span>🏒</span>Hockey</div>
+    <div class="sport-chip"><span>🥊</span>Boxing</div>
+    <div class="sport-chip"><span>🏈</span>NFL</div>
+    <div class="sport-chip"><span>⚾</span>Baseball</div>
+    <div class="sport-chip"><span>🏎️</span>Formula 1</div>
+    <div class="sport-chip"><span>🎮</span>Esports</div>
+    <div class="sport-chip"><span>🏐</span>Volleyball</div>
+    <!-- duplicate for seamless loop -->
+    <div class="sport-chip"><span>⚽</span>Football</div>
+    <div class="sport-chip"><span>🏀</span>Basketball</div>
+    <div class="sport-chip"><span>🎾</span>Tennis</div>
+    <div class="sport-chip"><span>🏒</span>Hockey</div>
+    <div class="sport-chip"><span>🥊</span>Boxing</div>
+    <div class="sport-chip"><span>🏈</span>NFL</div>
+    <div class="sport-chip"><span>⚾</span>Baseball</div>
+    <div class="sport-chip"><span>🏎️</span>Formula 1</div>
+    <div class="sport-chip"><span>🎮</span>Esports</div>
+    <div class="sport-chip"><span>🏐</span>Volleyball</div>
+  </div>
+</div>
+
+<!-- ── BONUS SECTION ── -->
+<section class="bonus-section" id="bonus">
+  <div class="section-label">Welcome Offer</div>
+  <h2>Your First Deposit, <br>Doubled.</h2>
+  <p class="section-sub">New players get an exclusive 200% match bonus on their first deposit — up to $500.</p>
+
+  <div class="bonus-card">
+    <div class="bonus-amount">200%</div>
+    <div style="font-size:1rem;font-weight:700;margin-bottom:4px;">Welcome Bonus</div>
+    <div class="bonus-desc">Deposit $50 — play with $150. Deposit $500 — play with $1,500.</div>
+    <div class="bonus-steps">
+      <div class="step"><div class="step-num">1</div>Create your free account</div>
+      <div class="step"><div class="step-num">2</div>Make your first deposit</div>
+      <div class="step"><div class="step-num">3</div>Bonus is credited instantly</div>
+    </div>
+    <a href="#register" class="btn btn-accent" style="width:100%;font-size:0.95rem;padding:14px;">
+      🎁 Claim My Bonus Now
+    </a>
+  </div>
+
+  <div style="font-size:0.72rem;color:var(--muted);margin-top:6px;">
+    T&Cs apply. 18+ only. Gamble responsibly.
+  </div>
+</section>
+
+<!-- ── LIVE ODDS ── -->
+<section class="live-section">
+  <div class="section-label">Live Markets</div>
+  <h2>Bet While the <br>Game Plays</h2>
+  <p class="section-sub">Real-time odds update every second. Never miss a winning moment.</p>
+
+  <div class="match-card">
+    <div class="match-meta">
+      <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+      <div class="match-time">⚽ Premier League &nbsp;67'</div>
+    </div>
+    <div class="match-teams">
+      <div class="team">
+        <div class="team-name">Man City</div>
+        <div class="team-score">2</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="team">
+        <div class="team-name">Arsenal</div>
+        <div class="team-score">1</div>
+      </div>
+    </div>
+    <div class="odds-row">
+      <div class="odd-btn"><span class="odd-label">Home</span><span class="odd-val">1.62</span></div>
+      <div class="odd-btn"><span class="odd-label">Draw</span><span class="odd-val">3.80</span></div>
+      <div class="odd-btn"><span class="odd-label">Away</span><span class="odd-val">5.50</span></div>
+    </div>
+  </div>
+
+  <div class="match-card">
+    <div class="match-meta">
+      <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+      <div class="match-time">🏀 NBA &nbsp;Q3 · 5:42</div>
+    </div>
+    <div class="match-teams">
+      <div class="team">
+        <div class="team-name">Lakers</div>
+        <div class="team-score">78</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="team">
+        <div class="team-name">Celtics</div>
+        <div class="team-score">82</div>
+      </div>
+    </div>
+    <div class="odds-row">
+      <div class="odd-btn"><span class="odd-label">Lakers</span><span class="odd-val">2.10</span></div>
+      <div class="odd-btn"><span class="odd-label">Celtics</span><span class="odd-val">1.75</span></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <a href="#register" class="btn btn-primary" style="padding:12px 32px;">View All Live Events →</a>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section>
+  <div class="section-label">Why BetStrike</div>
+  <h2>Everything You Need<br>to Win</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div>
+        <div class="feature-title">Lightning Payouts</div>
+        <div class="feature-text">Withdrawals processed in under 15 minutes, 24/7.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div>
+        <div class="feature-title">Bank-Level Security</div>
+        <div class="feature-text">256-bit SSL encryption. Your funds are always protected.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <div>
+        <div class="feature-title">Mobile First</div>
+        <div class="feature-text">Optimized for iOS & Android. Bet anywhere, anytime.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <div>
+        <div class="feature-title">50,000+ Markets</div>
+        <div class="feature-text">From match winners to exact score — endless options.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div>
+        <div class="feature-title">24/7 Live Chat</div>
+        <div class="feature-text">Real agents ready to help every second of every day.</div>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <div>
+        <div class="feature-title">Live Statistics</div>
+        <div class="feature-text">In-depth stats & analytics to make smarter bets.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section style="background:var(--dark2);">
+  <div class="section-label">Testimonials</div>
+  <h2>Trusted by Millions</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-top">
+        <div class="avatar" style="background:rgba(0,150,255,0.15);color:#60b4ff;">JM</div>
+        <div>
+          <div class="review-name">James M.</div>
+          <div class="review-meta">Member since 2022</div>
+        </div>
+        <div class="stars" style="margin-left:auto;">★★★★★</div>
+      </div>
+      <div class="review-text">"Fastest withdrawals I've ever seen. Got my $800 winnings in under 10 minutes. This is the only place I bet now."</div>
+    </div>
+    <div class="review-card">
+      <div class="review-top">
+        <div class="avatar" style="background:rgba(255,100,0,0.15);color:#ff8c50;">SK</div>
+        <div>
+          <div class="review-name">Sofia K.</div>
+          <div class="review-meta">Member since 2023</div>
+        </div>
+        <div class="stars" style="margin-left:auto;">★★★★★</div>
+      </div>
+      <div class="review-text">"The live betting interface is insane. So easy to use on my phone during the match. Love the real-time odds!"</div>
+    </div>
+    <div class="review-card">
+      <div class="review-top">
+        <div class="avatar" style="background:rgba(0,230,118,0.15);color:var(--green);">AR</div>
+        <div>
+          <div class="review-name">Alex R.</div>
+          <div class="review-meta">Member since 2021</div>
+        </div>
+        <div class="stars" style="margin-left:auto;">★★★★★</div>
+      </div>
+      <div class="review-text">"200% bonus was real — no hidden tricks. Customer support helped me instantly when I had questions. Highly recommend."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PAYMENT METHODS ── -->
+<section class="payments">
+  <div class="section-label">Payments</div>
+  <h2>Deposit Your Way</h2>
+  <p class="section-sub">Fast, secure deposits & withdrawals via your preferred method.</p>
+  <div class="pay-grid">
+    <div class="pay-item"><span class="pay-icon">💳</span>Visa</div>
+    <div class="pay-item"><span class="pay-icon">💳</span>Mastercard</div>
+    <div class="pay-item"><span class="pay-icon">🌐</span>Skrill</div>
+    <div class="pay-item"><span class="pay-icon">💸</span>Neteller</div>
+    <div class="pay-item"><span class="pay-icon">₿</span>Bitcoin</div>
+    <div class="pay-item"><span class="pay-icon">💰</span>Bank Wire</div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta" id="register">
+  <div class="section-label" style="text-align:center;">Start Winning Today</div>
+  <h2>Ready to Place<br>Your First Bet?</h2>
+  <p>Join 2,000,000+ players. Register in under 60 seconds and claim your 200% welcome bonus.</p>
+  <div class="final-cta-btns">
+    <a href="#" class="btn btn-accent">🎁 Get My 200% Bonus</a>
+    <a href="#" class="btn btn-lg">Create Free Account →</a>
+  </div>
+  <div style="font-size:0.72rem;color:var(--muted);margin-top:16px;">
+    18+ · Licensed & Regulated · Gamble Responsibly
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="age-badge">18+</div>
+  <div class="footer-logo">Bet<span>Strike</span></div>
+  <p class="footer-text">
+    BetStrike is a licensed and regulated sports betting platform. We are committed to responsible gambling.
+    Please gamble responsibly and only bet what you can afford to lose.
+  </p>
+  <div class="footer-links">
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Responsible Gambling</a>
+    <a href="#">Affiliates</a>
+    <a href="#">Contact Us</a>
+  </div>
+  <div class="footer-bottom">
+    © 2025 BetStrike. All rights reserved. Gambling can be addictive — play responsibly.
+    <a href="https://www.gamcare.org.uk" style="color:var(--muted);">GamCare</a> ·
+    <a href="https://www.begambleaware.org" style="color:var(--muted);">BeGambleAware</a>
+  </div>
+</footer>
+
+<!-- ── STICKY BOTTOM CTA (mobile only) ── -->
+<div class="sticky-bottom">
+  <a href="#register" class="btn btn-accent">🎁 Get Bonus</a>
+  <a href="#register" class="btn btn-lg">Register →</a>
+</div>
+
+<script>
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Hide sticky bar once hero CTA is visible
+  const observer = new IntersectionObserver(entries => {
+    const sticky = document.querySelector('.sticky-bottom');
+    if (sticky) sticky.style.display = entries[0].isIntersecting ? 'none' : 'flex';
+  }, { threshold: 0.5 });
+  const heroCta = document.querySelector('.hero-cta');
+  if (heroCta) observer.observe(heroCta);
+
+  // Odd button highlight on tap
+  document.querySelectorAll('.odd-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.style.background = 'rgba(0,230,118,0.2)';
+      btn.style.borderColor = 'var(--green)';
+      setTimeout(() => {
+        btn.style.background = '';
+        btn.style.borderColor = '';
+      }, 800);
+    });
+  });
+</script>
+
+</body>
+</html>
